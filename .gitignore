@@ -1,0 +1,10 @@
+
+DALLE-demo/
+venv/
+__pycache__/
+*.pyc
+*.log
+myenv/
+*.env
+**/myenv/
+

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Transcription</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Upload Audio for Transcription & Translation</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="audio" accept="audio/*" required><br>
+
+            <label for="language">Choose Translation Language:</label>
+            <select name="language" id="language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="mr">Marathi</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+            </select><br>
+
+            <button type="submit">Transcribe & Translate</button>
+        </form>
+
+        {% if transcript %}
+            <h2>Original Transcript:</h2>
+            <p>{{ transcript }}</p>
+        {% endif %}
+
+        {% if translated %}
+            <h2>Translated ({{ target_lang }}):</h2>
+            <p>{{ translated }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
